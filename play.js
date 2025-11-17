@@ -15313,7 +15313,13 @@ const targetWords = [
   const levelWords = patoisList.slice(0, 30);
   let targetWord = levelWords[currentLevel - 1];
   const completedLevels = localStorage.getItem('completedLevels') ? JSON.parse(localStorage.getItem('completedLevels')) : [];
-  
+
+  // Initialize level display
+  const levelDisplay = document.getElementById('current-level-display');
+  if (levelDisplay) {
+    levelDisplay.textContent = currentLevel;
+  }
+
   startInteraction()
 
   levelButtons.forEach((button) => {
@@ -15332,18 +15338,24 @@ nextLevelButton.addEventListener("click", () => {
         startNextLevel();
         document.getElementById("popup").style.display = "none";
     } else {
-        showAlert("Yuh Deh Di Laas Level");
+        showAlert("🏆 Big Up! Yuh Finish All 30 Level! Yuh Di BOSS! 🏆");
     }
 });
 
 function startNextLevel(won) {
-  alertContainer.innerHTML = ""; 
+  alertContainer.innerHTML = "";
   guessGrid.querySelectorAll(".tile").forEach((tile) => {
       tile.textContent = "";
       localStorage.setItem('currentLevel', currentLevel);
       delete tile.dataset.state;
       delete tile.dataset.letter;
   });
+
+  // Update level indicator
+  const levelDisplay = document.getElementById('current-level-display');
+  if (levelDisplay) {
+    levelDisplay.textContent = currentLevel;
+  }
 
   if (won) {
           levelButtons[currentLevel - 2].classList.add("corrected");
@@ -15444,17 +15456,17 @@ function getDuplicateLetters(letters) {
   function submitGuess() {
     const activeTiles = [...getActiveTiles()]
     if (activeTiles.length !== WORD_LENGTH) {
-      showAlert("Not enough letters")
+      showAlert("🌴 Nuh Enough Letta, Boss!")
       shakeTiles(activeTiles)
       return
     }
-  
+
     const guess = activeTiles.reduce((word, tile) => {
       return word + tile.dataset.letter
     }, "")
-  
+
     if (!dictionary.includes(guess) && !patoisList.includes(guess)) {
-      showAlert("Not in word list")
+      showAlert("🔥 Dat Nuh Inna Di List, Yuh Zeemi?")
       shakeTiles(activeTiles)
       return
     }
@@ -15610,16 +15622,29 @@ function getDuplicateLetters(letters) {
       danceTiles(tiles);
       stopInteraction();
       levelButtons[currentLevel-1].style.backgroundColor = '#538D4E';
-      showPopup("Yuh Beat Da Level Yah!");
+      const winMessages = [
+        "🎉 Raatid! Yuh CRAZE IT! 🎉",
+        "🔥 Bless Up! Yuh Too Nice! 🔥",
+        "💚💛 BIG UP YUSELF! Level Done! 💛💚",
+        "🌟 Wah Gwaan Champion! Mi Proud! 🌟",
+        "⭐ Yuh Smart Eeh! Respect! ⭐"
+      ];
+      showPopup(winMessages[Math.floor(Math.random() * winMessages.length)]);
       localStorage.setItem('levelColor' + (currentLevel-1), '#538D4E');
       startNextLevel(true);
       return;
     }
-  
+
     const remainingTiles = guessGrid.querySelectorAll(":not([data-letter])");
     if (remainingTiles.length === 0) {
-      showPopup("Yuh Lose Da Level Yah! WORD: " + targetWord.toUpperCase());
-      levelButtons[currentLevel-2].style.backgroundColor = '#B53B3B';
+      const loseMessages = [
+        "😅 Cho Man! Di Word Was: " + targetWord.toUpperCase(),
+        "🤔 Nuh Badda! It Was: " + targetWord.toUpperCase(),
+        "😬 Lawd! Yuh Neva Get It! Word: " + targetWord.toUpperCase(),
+        "💀 Bombaclaat! It Was: " + targetWord.toUpperCase()
+      ];
+      showPopup(loseMessages[Math.floor(Math.random() * loseMessages.length)]);
+      levelButtons[currentLevel-1].style.backgroundColor = '#B53B3B';
       localStorage.setItem('levelColor' + (currentLevel-1), '#B53B3B');
       startNextLevel(false);
     }

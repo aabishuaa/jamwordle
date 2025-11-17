@@ -1,16 +1,64 @@
 body {
-    background-color: #F8F7F4;
-    font-family: 'Poppins', sans-serif; /* Set the font to Poppins */
+    background: linear-gradient(135deg, #009B3A 0%, #00843D 25%, #FCD116 50%, #FF8C00 75%, #009B3A 100%);
+    background-size: 400% 400%;
+    animation: jamaicaGradient 15s ease infinite;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::after {
+    content: '🇯🇲';
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 80px;
+    opacity: 0.15;
+    pointer-events: none;
+    animation: flagPulse 3s ease-in-out infinite;
+    z-index: 0;
+}
+
+@keyframes flagPulse {
+    0%, 100% { transform: scale(1); opacity: 0.15; }
+    50% { transform: scale(1.1); opacity: 0.25; }
+}
+
+@keyframes jamaicaGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .centered-image {
     text-align: center;
     margin-top: 60px;
-    position: relative; /* Create a positioning context for the nested centered-text div */
+    position: relative;
+    animation: fadeInScale 1s ease-out;
+}
+
+@keyframes fadeInScale {
+    0% {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 .centered-image img {
-    max-width: 100%;
+    max-width: 90%;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
+    animation: floatImage 3s ease-in-out infinite;
+}
+
+@keyframes floatImage {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
 }
 
 .centered-text {
@@ -32,36 +80,93 @@ body {
 }
 
 
+@media only screen and (max-width: 768px) {
+    .centered-image {
+        margin-top: 40px;
+    }
+
+    .centered-image img {
+        max-width: 95%;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 15px;
+        padding: 0 20px;
+    }
+
+    .buttons button {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .centered-text p {
+        font-size: 180%;
+    }
+}
+
 @media only screen and (max-width: 375px) {
     .centered-text p {
-        font-size: 150%; 
+        font-size: 150%;
+    }
+
+    .buttons button {
+        padding: 15px 30px;
+        font-size: 16px;
     }
 }
 
 .buttons {
-    margin-top: 5px;
+    margin-top: 30px;
     display: flex;
     justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
 .buttons button {
     font-family: 'Poppins', sans-serif;
-    background-color: #F8F7F4;
-    color: black;
-    border: 2px solid black;
-    padding: 15px 30px;
-    border-radius: 25px;
+    background: linear-gradient(145deg, #FCD116, #FF8C00);
+    color: #000;
+    border: 3px solid #000;
+    padding: 18px 40px;
+    border-radius: 30px;
     cursor: pointer;
-    transition: background-color 0.3s, color 0.3s;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 20px rgba(252, 209, 22, 0.4);
+    position: relative;
+    overflow: hidden;
 }
 
-.buttons button:nth-child(2) {
-    margin: 0 20px; 
+.buttons button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s;
+}
+
+.buttons button:hover::before {
+    left: 100%;
 }
 
 .buttons button:hover {
-    background-color: black;
-    color: white;
+    background: linear-gradient(145deg, #009B3A, #00843D);
+    color: #FCD116;
+    border-color: #FCD116;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 155, 58, 0.5), 0 0 30px rgba(252, 209, 22, 0.6);
+}
+
+.buttons button:active {
+    transform: translateY(-2px) scale(1.02);
 }
 
 .popup-overlay {
@@ -71,28 +176,52 @@ body {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
     align-items: center;
     justify-content: center;
-    z-index: 1;
+    z-index: 1000;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .popup-content {
-    width: 60%;
-    max-height: 80%;
-    background-color: #F8F7F4;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+    width: 80%;
+    max-width: 600px;
+    max-height: 85%;
+    background: linear-gradient(145deg, #FCD116, #FFD700);
+    padding: 30px;
+    border-radius: 20px;
+    border: 4px solid #000;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 40px rgba(252, 209, 22, 0.3);
     text-align: center;
     overflow: auto;
-    position: relative; /* Add relative positioning for close button positioning */
+    position: relative;
+    animation: popIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.5) rotate(-5deg);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1) rotate(0);
+        opacity: 1;
+    }
 }
 
 .popup-content h2 {
     font-family: 'Poppins', sans-serif;
-    font-size: 28px;
-    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    color: #000;
+    margin: 0 0 20px 0;
+    text-shadow: 2px 2px 4px rgba(0, 155, 58, 0.3);
 }
 
 .popup-content .instructions-image {
@@ -103,14 +232,66 @@ body {
 
 .close-button {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    background-color: transparent;
-    border: none;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(145deg, #009B3A, #00843D);
+    border: 2px solid #000;
+    color: #FCD116;
     font-size: 24px;
+    font-weight: bold;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
 
 .close-button:hover {
-    color: grey;
+    background: linear-gradient(145deg, #FCD116, #FF8C00);
+    color: #000;
+    transform: rotate(90deg) scale(1.1);
+}
+
+.jamaica-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 15px 20px;
+    text-align: center;
+    border-top: 3px solid #FCD116;
+    z-index: 100;
+}
+
+.jamaica-footer p {
+    margin: 5px 0;
+    color: #FCD116;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.jamaica-footer .credit {
+    font-size: 12px;
+    color: #009B3A;
+    font-weight: normal;
+}
+
+@media (max-width: 768px) {
+    .jamaica-footer {
+        padding: 10px;
+    }
+
+    .jamaica-footer p {
+        font-size: 12px;
+    }
+
+    .jamaica-footer .credit {
+        font-size: 10px;
+    }
 }
